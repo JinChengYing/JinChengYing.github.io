@@ -1,0 +1,14 @@
+<section class="home-section" id="publications" aria-labelledby="publications-title">
+  <div class="section-top"><p class="section-label">03 / PUBLICATIONS</p><h2 id="publications-title">论文</h2></div>
+  <div class="section-body publication-list">
+    {% for paper in site.data.publications %}
+    <article class="publication-item">
+      <p class="publication-meta">{% if paper.date %}<time datetime="{{ paper.date }}">{{ paper.date | date: '%Y' }}</time>{% endif %}<span>{{ paper.venue | escape }}</span>{% if paper.status %}<span class="publication-status">{{ paper.status | escape }}</span>{% endif %}</p>
+      <h3>{% if paper.url %}<a href="{{ paper.url }}" rel="noopener noreferrer">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}</h3>
+      {% if paper.authors %}<p class="publication-authors">{{ paper.authors | escape }}</p>{% endif %}
+      <p class="publication-summary">{{ paper.summary | escape }}</p>
+      {% if paper.arxiv %}<a class="publication-link" href="{{ paper.url }}" rel="noopener noreferrer">arXiv:{{ paper.arxiv | escape }}</a>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
