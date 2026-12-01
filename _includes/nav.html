@@ -1,8 +1,2 @@
-<header class="site-header">
-  <div class="header-inner">
-    <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="应锦程的博客首页"><span class="brand-mark" aria-hidden="true">JY</span><span>应锦程<span class="brand-subtitle">JinCheng Ying</span></span></a>
-    <nav class="main-nav" aria-label="主导航">
-      {% for item in site.navigation %}<a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.name }}</a>{% endfor %}
-    </nav>
-  </div>
-</header>
+<header class="site-header"><div class="header-inner"><a class="site-brand" href="{{ '/' | relative_url }}" aria-label="应锦程个人主页">应锦程<span> / JinCheng Ying</span></a><nav class="main-nav" aria-label="主导航"><a href="{{ '/#about' | relative_url }}">关于</a><a href="{{ '/#news' | relative_url }}">动态</a><a href="{{ '/#research' | relative_url }}">研究</a><a href="{{ '/#writing' | relative_url }}">笔记</a><a href="{{ '/agentic-rl/zh/' | relative_url }}">研究图谱</a></nav><button class="theme-toggle" type="button" aria-label="切换深色模式" aria-pressed="false" title="切换深色模式">◐</button></div></header>
+<script>document.addEventListener('DOMContentLoaded',function(){var toggle=document.querySelector('.theme-toggle');if(!toggle)return;toggle.setAttribute('aria-pressed',String(document.documentElement.dataset.theme==='dark'));toggle.addEventListener('click',function(){var dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';this.setAttribute('aria-pressed',String(dark));try{localStorage.setItem('jy-theme',dark?'dark':'light')}catch(e){}})});</script>

@@ -1,17 +1,8 @@
-name: "JinCheng Ying's blog"
-description: "应锦程的研究笔记与个人博客"
+name: "应锦程 · JinCheng Ying"
+description: "应锦程的个人主页：强化学习、生成模型与智能体研究"
 avatar: https://JinChengYing.github.io/images/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20241018213036.jpg
 favicon: https://JinChengYing.github.io/images/R-C.jpg
 url: https://JinChengYing.github.io
-navigation:
-  - name: 首页
-    url: /
-  - name: 研究图谱
-    url: /agentic-rl/zh/
-  - name: 分类
-    url: /tags/
-  - name: 关于
-    url: /about/
 paginate: 8
 paginate_path: /page:num/
 permalink: /:title/
