@@ -63,7 +63,7 @@ $$
 X_q(\tau)=\frac{p(\tau)}{q(\tau)}g(\tau),\qquad \tau\sim q.
 $$
 
-在 $q$ 覆盖 $p\Vert g\Vert _2$ 的支撑集且相关矩存在时，$\mathbb E_q[X_q]=\mu$。优化目标为
+在 $q$ 覆盖 $p\Vert g\Vert_2$ 的支撑集且相关矩存在时，$\mathbb E_q[X_q]=\mu$。优化目标为
 
 $$
 q^*=\arg\min_q\operatorname{Tr}(\operatorname{Cov}_q[X_q]).
@@ -74,8 +74,8 @@ $$
 $$
 \begin{aligned}
 V(q)&:=\operatorname{Tr}(\operatorname{Cov}_q[X_q])\\
-&=\mathbb E_q\Vert X_q\Vert _2^2-\Vert \mu\Vert _2^2\\
-&=\int_{\mathcal T}\frac{p(\tau)^2\Vert g(\tau)\Vert _2^2}{q(\tau)}\,d\tau-\Vert \mu\Vert _2^2,
+&=\mathbb E_q\Vert X_q\Vert_2^2-\Vert \mu\Vert_2^2\\
+&=\int_{\mathcal T}\frac{p(\tau)^2\Vert g(\tau)\Vert_2^2}{q(\tau)}\,d\tau-\Vert \mu\Vert_2^2,
 \end{aligned}
 $$
 
@@ -83,40 +83,40 @@ $$
 
 $$
 \begin{aligned}
-\min_q\quad &\int_{\mathcal T}\frac{p(\tau)^2\Vert g(\tau)\Vert _2^2}{q(\tau)}\,d\tau\\
+\min_q\quad &\int_{\mathcal T}\frac{p(\tau)^2\Vert g(\tau)\Vert_2^2}{q(\tau)}\,d\tau\\
 \mathrm{s.t.}\quad &\int_{\mathcal T}q(\tau)\,d\tau=1,\qquad q(\tau)\geq0.
 \end{aligned}
 $$
 
 ### 2.2 Theorem 1：最优采样分布
 
-令 $Z_\theta=\mathbb E_{p_\theta}\Vert g_\theta(\tau)\Vert _2$，假设 $0<Z_\theta<\infty$。最优分布为
+令 $Z_\theta=\mathbb E_{p_\theta}\Vert g_\theta(\tau)\Vert_2$，假设 $0<Z_\theta<\infty$。最优分布为
 
 $$
-\boxed{q^*(\tau)=\frac{p_\theta(\tau)\Vert g_\theta(\tau)\Vert _2}{Z_\theta}.}
+\boxed{q^*(\tau)=\frac{p_\theta(\tau)\Vert g_\theta(\tau)\Vert_2}{Z_\theta}.}
 $$
 
 补充推导（Cauchy–Schwarz 不等式）：
 
 $$
-Z_\theta^2=\left(\int\frac{p_\theta\Vert g_\theta\Vert _2}{\sqrt q}\sqrt q\,d\tau\right)^2\leq\int\frac{p_\theta^2\Vert g_\theta\Vert _2^2}{q}\,d\tau.
+Z_\theta^2=\left(\int\frac{p_\theta\Vert g_\theta\Vert_2}{\sqrt q}\sqrt q\,d\tau\right)^2\leq\int\frac{p_\theta^2\Vert g_\theta\Vert_2^2}{q}\,d\tau.
 $$
 
-等号成立当且仅当 $q\propto p_\theta\Vert g_\theta\Vert _2$（几乎处处）。
+等号成立当且仅当 $q\propto p_\theta\Vert g_\theta\Vert_2$（几乎处处）。
 
 ### 2.3 方差缩减收益
 
 $$
 \begin{aligned}
-V_{\mathrm{optimal}}&=Z_\theta^2-\Vert \nabla_\theta J(\theta)\Vert _2^2,\\
-V_{\mathrm{on}}&=\mathbb E_{p_\theta}\Vert g_\theta(\tau)\Vert _2^2-\Vert \nabla_\theta J(\theta)\Vert _2^2.
+V_{\mathrm{optimal}}&=Z_\theta^2-\Vert \nabla_\theta J(\theta)\Vert_2^2,\\
+V_{\mathrm{on}}&=\mathbb E_{p_\theta}\Vert g_\theta(\tau)\Vert_2^2-\Vert \nabla_\theta J(\theta)\Vert_2^2.
 \end{aligned}
 $$
 
 因此
 
 $$
-\boxed{V_{\mathrm{on}}-V_{\mathrm{optimal}}=\operatorname{Var}_{p_\theta}(\Vert g_\theta(\tau)\Vert _2).}
+\boxed{V_{\mathrm{on}}-V_{\mathrm{optimal}}=\operatorname{Var}_{p_\theta}(\Vert g_\theta(\tau)\Vert_2).}
 $$
 
 **结论：** AIS 的理想方差缩减收益取决于不同轨迹间梯度范数的异质性。差异越大，潜在收益越大；这一结论不代表实际拟合的行为策略必然达到该收益。
@@ -126,7 +126,7 @@ $$
 ### 3.1 理想分布的实现困难
 
 $$
-q^*(\tau)\propto p_\theta(\tau)\Vert g_\theta(\tau)\Vert _2.
+q^*(\tau)\propto p_\theta(\tau)\Vert g_\theta(\tau)\Vert_2.
 $$
 
 - 归一化常数未知。
@@ -140,7 +140,7 @@ $$
 $$
 \begin{aligned}
 \phi^*&=\arg\min_\phi D_{\mathrm{KL}}(q^*\Vert p_\phi)\\
-&=\arg\max_\phi\mathbb E_{p_\theta}\left[\Vert g_\theta(\tau)\Vert _2\sum_{t=0}^{T-1}\log\pi_\phi(a_t\mid s_t)\right].
+&=\arg\max_\phi\mathbb E_{p_\theta}\left[\Vert g_\theta(\tau)\Vert_2\sum_{t=0}^{T-1}\log\pi_\phi(a_t\mid s_t)\right].
 \end{aligned}
 $$
 
@@ -153,7 +153,7 @@ $$
 加权最大似然损失为
 
 $$
-\boxed{\widehat{\mathcal L}_{\mathrm{BPO}}(\phi)=-\frac1{N_{\mathrm{BPO}}}\sum_{i=1}^{N_{\mathrm{BPO}}}\Vert g_\theta(\tau_i)\Vert _2\sum_{t=0}^{T-1}\log\pi_\phi(a_{i,t}\mid s_{i,t}).}
+\boxed{\widehat{\mathcal L}_{\mathrm{BPO}}(\phi)=-\frac1{N_{\mathrm{BPO}}}\sum_{i=1}^{N_{\mathrm{BPO}}}\Vert g_\theta(\tau_i)\Vert_2\sum_{t=0}^{T-1}\log\pi_\phi(a_{i,t}\mid s_{i,t}).}
 $$
 
 ### 3.3 Defensive Importance Sampling
@@ -184,7 +184,7 @@ $$
 
 本节为此前讨论的补充，并非手写笔记原有内容。
 
-由 $p_\theta\Vert g_\theta\Vert _2=Z_\theta q^*$ 可得
+由 $p_\theta\Vert g_\theta\Vert_2=Z_\theta q^*$ 可得
 
 $$
 \begin{aligned}
@@ -204,7 +204,7 @@ BPO 实际采用 Forward KL 作为替代目标，通过加权最大似然逼近�
 另一种表示为
 
 $$
-q^*(\tau)\propto p_\theta(\tau)\exp\{\log\Vert g_\theta(\tau)\Vert _2\},
+q^*(\tau)\propto p_\theta(\tau)\exp\{\log\Vert g_\theta(\tau)\Vert_2\},
 $$
 
 其中零梯度范数对应 $\log 0=-\infty$。这表明目标分布是基于梯度范数的分布倾斜，为进一步探索其他 distribution matching 方法提供统一入口。
